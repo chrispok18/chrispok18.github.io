@@ -380,6 +380,8 @@
   .theme-toggle .moon{display:none}
   [data-theme="light"] .theme-toggle .sun{display:none}
   [data-theme="light"] .theme-toggle .moon{display:inline-flex}
+html,body{overflow-x:clip}
+.nav-cta .btn{white-space:nowrap}
 </style>
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();</script>
 </head>
@@ -546,7 +548,7 @@
         <div class="feat-body">
           <span class="feat-tag">Featured · DMI Final Project</span>
           <h3>Spring PetClinic Microservices on Amazon EKS</h3>
-          <p class="fdesc">My DevOps Micro Internship final project: an EKS platform provisioned with Terraform (VPC, node groups, S3 + DynamoDB remote state), the PetClinic microservices packaged as Helm charts and synced by ArgoCD GitOps, with Claude Code subagents and guardrails used throughout. Deployed, verified and fully torn down to control cost.</p>
+          <p class="fdesc">My DevOps Micro Internship final project: 8 Spring Boot microservices on EKS. Terraform managed 71 AWS resources (VPC, Graviton nodes, private RDS, ECR, IAM); GitHub Actions built and Trivy-scanned images using OIDC instead of stored keys; ArgoCD and Helm handled GitOps, External Secrets kept passwords out of Git, and Prometheus, Grafana and Zipkin covered observability. Verified, then fully torn down the same evening.</p>
           <div class="feat-specs"><span class="spec">Terraform</span><span class="spec">EKS</span><span class="spec">Helm</span><span class="spec">ArgoCD</span><span class="spec">Claude Code</span></div>
           <div class="feat-foot">
             <span class="when">Final project · Nov 2026</span>
@@ -745,7 +747,7 @@
   <div class="wrap reveal">
     <span class="eyebrow">demos</span>
     <h2 class="section-title">Watch it <span class="hl">run</span></h2>
-    <p class="section-lead">Infrastructure is easier to trust when you can see it work. Walkthroughs of deployments and pipelines in action.</p>
+    <p class="section-lead">Infrastructure is easier to trust when you can see it work. A recorded sprint demo, plus walkthroughs of my larger builds.</p>
     <div class="demo-grid" id="demoGrid">
       <!-- To embed: replace data-yt="" with a YouTube video ID, e.g. data-yt="dQw4w9WgXcQ" -->
       <div class="demo-card">
@@ -754,18 +756,18 @@
         </div>
         <div class="demo-meta"><h4>Shipping a real increment in five days</h4><p>A 5-day Scrum mini-sprint: Jira stand-ups, feature branches and live EC2 deploys.</p></div>
       </div>
-      <div class="demo-card">
-        <div class="demo-frame" data-yt="">
-          <div class="demo-ph"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>video coming soon</div>
+      <a class="demo-card" href="https://github.com/chrispok18/petclinic-platform" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
+        <div class="demo-frame" style="display:grid;place-items:center;background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(96,165,250,.10))">
+          <div style="text-align:center;font-family:var(--font-mono);padding:18px"><div style="font-size:2rem;margin-bottom:6px">☸️</div><div style="color:var(--green);font-size:.85rem">view the platform repo →</div></div>
         </div>
-        <div class="demo-meta"><h4>ECS Fargate + RDS deployment</h4><p>Containerising Grafana &amp; Metabase against managed Postgres.</p></div>
-      </div>
-      <div class="demo-card">
-        <div class="demo-frame" data-yt="">
-          <div class="demo-ph"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>video coming soon</div>
+        <div class="demo-meta"><h4>PetClinic on Amazon EKS</h4><p>Terraform, ArgoCD GitOps, External Secrets and observability: architecture and runbooks in the repo.</p></div>
+      </a>
+      <a class="demo-card" href="https://medium.com/@chrispok18" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
+        <div class="demo-frame" style="display:grid;place-items:center;background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(96,165,250,.10))">
+          <div style="text-align:center;font-family:var(--font-mono);padding:18px"><div style="font-size:2rem;margin-bottom:6px">✍️</div><div style="color:var(--green);font-size:.85rem">read the build logs →</div></div>
         </div>
-        <div class="demo-meta"><h4>CloudWatch monitoring &amp; alerts</h4><p>Dashboards, load testing and alarm thresholds in action.</p></div>
-      </div>
+        <div class="demo-meta"><h4>Build logs on Medium</h4><p>Step-by-step write-ups of real deployments, including what broke and how I fixed it.</p></div>
+      </a>
     </div>
   </div>
 </section>
